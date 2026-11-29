@@ -1,5 +1,7 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.core.config import settings
 from app.routers import clients, analytics, backup
 
@@ -10,9 +12,17 @@ app = FastAPI(
 )
 
 # CORS configuration
+allowed_origins = list(settings.ALLOWED_ORIGINS)
+
+# Add deployed frontend URL
+frontend_origin = "https://client-book-eight.vercel.app"
+
+if frontend_origin not in allowed_origins:
+    allowed_origins.append(frontend_origin)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -23,6 +33,7 @@ app.include_router(clients.router, prefix=settings.API_V1_STR)
 app.include_router(analytics.router, prefix=settings.API_V1_STR)
 app.include_router(backup.router, prefix=settings.API_V1_STR)
 
+
 @app.get("/")
 def root():
     return {
@@ -31,6 +42,7 @@ def root():
         "status": "online",
         "docs_url": "/docs"
     }
+
 
 @app.get("/health")
 def health_check():
