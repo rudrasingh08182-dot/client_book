@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { clientService } from "../services/clientService";
+import { useClients } from "../hooks/useClients";
 import { useAuth } from "../context/AuthContext";
 import { formatDate } from "../utils/helpers";
 
@@ -21,7 +22,7 @@ import type { Client } from "../types/client";
 /* ---------------- FOLLOW-UPS ---------------- */
 
 export function FollowUpsPage() {
-  const clients = clientService.getAll();
+  const { clients } = useClients();
 
   const followUps = clients.filter(
     (c) =>
@@ -80,16 +81,14 @@ export function FollowUpsPage() {
 /* ---------------- REJECTED ---------------- */
 
 export function RejectedPage() {
-  const [clients, setClients] = useState(
-    clientService.getAll()
-  );
+  const { clients, act } = useClients();
 
   const rejected = clients.filter(
     (c) => !c.deleted && !c.archived && c.status === "Rejected"
   );
 
   function reactivate(client: Client) {
-    clientService.update(client.id, {
+    void act(() => clientService.update(client.id, {
       businessName: client.businessName,
       website: client.website,
       country: client.country,
@@ -111,9 +110,7 @@ export function RejectedPage() {
       rejectionReason: "",
       rejectionDate: "",
       notes: client.notes,
-    });
-
-    setClients(clientService.getAll());
+    }));
   }
 
   return (
@@ -178,17 +175,14 @@ export function RejectedPage() {
 /* ---------------- ARCHIVED ---------------- */
 
 export function ArchivedPage() {
-  const [clients, setClients] = useState(
-    clientService.getAll()
-  );
+  const { clients, act } = useClients();
 
   const archived = clients.filter(
     (c) => c.archived && !c.deleted
   );
 
   function restore(id: string) {
-    clientService.unarchive(id);
-    setClients(clientService.getAll());
+    void act(() => clientService.unarchive(id));
   }
 
   return (
@@ -239,19 +233,12 @@ export function ArchivedPage() {
 /* ---------------- TRASH ---------------- */
 
 export function TrashPage() {
-  const [clients, setClients] = useState(
-    clientService.getAll()
-  );
+  const { clients, act } = useClients();
 
   const trash = clients.filter((c) => c.deleted);
 
-  function refresh() {
-    setClients(clientService.getAll());
-  }
-
   function restore(id: string) {
-    clientService.restore(id);
-    refresh();
+    void act(() => clientService.restore(id));
   }
 
   function permanentlyDelete(id: string) {
@@ -260,8 +247,7 @@ export function TrashPage() {
         "Permanently delete this client? This action cannot be undone."
       )
     ) {
-      clientService.permanentlyDelete(id);
-      refresh();
+      void act(() => clientService.permanentlyDelete(id));
     }
   }
 
@@ -271,11 +257,9 @@ export function TrashPage() {
         "Permanently delete ALL items in trash?"
       )
     ) {
-      trash.forEach((client) =>
-        clientService.permanentlyDelete(client.id)
+      void act(() =>
+        clientService.permanentlyDeleteMany(trash.map((c) => c.id))
       );
-
-      refresh();
     }
   }
 

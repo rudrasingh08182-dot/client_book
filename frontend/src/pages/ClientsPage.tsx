@@ -21,6 +21,7 @@ import ClientForm from "../components/ClientForm";
 import {
   clientService,
 } from "../services/clientService";
+import { useClients } from "../hooks/useClients";
 
 import {
   CLIENT_STATUSES,
@@ -36,9 +37,7 @@ import {
 } from "../utils/helpers";
 
 export default function ClientsPage() {
-  const [clients, setClients] = useState(
-    clientService.getAll()
-  );
+  const { clients, act } = useClients();
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -74,20 +73,17 @@ export default function ClientsPage() {
     return matchesSearch && matchesStatus;
   });
 
-  function refresh() {
-    setClients(clientService.getAll());
-  }
+  async function handleSave(data: ClientFormData) {
+    const ok = await act(() =>
+      editing
+        ? clientService.update(editing.id, data)
+        : clientService.create(data)
+    );
 
-  function handleSave(data: ClientFormData) {
-    if (editing) {
-      clientService.update(editing.id, data);
-    } else {
-      clientService.create(data);
+    if (ok) {
+      setEditing(null);
+      setShowForm(false);
     }
-
-    setEditing(null);
-    setShowForm(false);
-    refresh();
   }
 
   function editClient(client: Client) {
@@ -101,8 +97,7 @@ export default function ClientsPage() {
         `Move "${client.businessName}" to trash?`
       )
     ) {
-      clientService.softDelete(client.id);
-      refresh();
+      void act(() => clientService.softDelete(client.id));
     }
   }
 
@@ -112,8 +107,7 @@ export default function ClientsPage() {
         `Archive "${client.businessName}"?`
       )
     ) {
-      clientService.archive(client.id);
-      refresh();
+      void act(() => clientService.archive(client.id));
     }
   }
 

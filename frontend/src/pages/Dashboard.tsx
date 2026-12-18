@@ -8,11 +8,11 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import { clientService } from "../services/clientService";
+import { useClients } from "../hooks/useClients";
 import { formatDate } from "../utils/helpers";
 
 export default function Dashboard() {
-  const clients = clientService.getAll();
+  const { clients } = useClients();
 
   const active = clients.filter(
     (c) => !c.deleted && !c.archived

@@ -38,6 +38,12 @@ export interface Client {
 
   notes: string;
 
+  // added for lead management / Excel import
+  state?: string;
+  clientRequirement?: string;
+  followUpRequired?: boolean;
+  importId?: string | null;
+
   archived: boolean;
   deleted: boolean;
 

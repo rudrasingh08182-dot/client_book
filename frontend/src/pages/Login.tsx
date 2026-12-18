@@ -135,6 +135,12 @@ export default function Login() {
               Create account
             </Link>
           </div>
+
+          <div className="mt-3 text-center text-xs text-muted">
+            <Link to="/admin/login" className="underline underline-offset-4">
+              Admin login
+            </Link>
+          </div>
         </div>
 
         <p className="mt-6 text-center text-xs text-neutral-400">
