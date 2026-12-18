@@ -1,16 +1,20 @@
 
 import { type ReactNode } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
+import { AdminAuthProvider } from "./context/AdminAuthContext";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
 import AppLayout from "./layouts/AppLayout";
 
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import ClientsPage from "./pages/ClientsPage";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 import {
   FollowUpsPage,
@@ -28,6 +32,15 @@ function PrivateLayout({ children }: { children: ReactNode }) {
     <ProtectedRoute>
       <AppLayout>{children}</AppLayout>
     </ProtectedRoute>
+  );
+}
+
+// Admin area has its own, separate auth provider (own session; executive login untouched)
+function AdminShell() {
+  return (
+    <AdminAuthProvider>
+      <Outlet />
+    </AdminAuthProvider>
   );
 }
 
@@ -112,6 +125,20 @@ export default function App() {
             </PrivateLayout>
           }
         />
+
+        {/* Admin area (no registration route exists) */}
+        <Route element={<AdminShell />}>
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminDashboard />
+              </AdminRoute>
+            }
+          />
+          <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
+        </Route>
 
         {/* Redirect unknown routes */}
         <Route
