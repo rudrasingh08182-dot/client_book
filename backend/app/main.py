@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import clients, analytics, backup
+from app.routers import clients, analytics, backup, admin_auth
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -32,6 +32,7 @@ app.add_middleware(
 app.include_router(clients.router, prefix=settings.API_V1_STR)
 app.include_router(analytics.router, prefix=settings.API_V1_STR)
 app.include_router(backup.router, prefix=settings.API_V1_STR)
+app.include_router(admin_auth.router, prefix=settings.API_V1_STR)
 
 
 @app.get("/")

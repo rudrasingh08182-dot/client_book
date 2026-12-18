@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "sb_publishable_ZrUBwVHmzRl_yQFq89XjKg_7uuIbxa2")
     SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
     SUPABASE_JWT_SECRET: str = os.getenv("SUPABASE_JWT_SECRET", "")
+
+    # Admin accounts get a random, unguessable internal login e-mail on this
+    # domain (see scripts/create_admins.py). Users never see or type it.
+    ADMIN_EMAIL_DOMAIN: str = os.getenv("ADMIN_EMAIL_DOMAIN", "admins.example.com")
     
     # CORS
     ALLOWED_ORIGINS: List[str] = [
