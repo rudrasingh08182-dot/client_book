@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import {
   Plus,
+  FileSpreadsheet,
   Search,
   Download,
   FileText,
@@ -191,16 +192,23 @@ export default function ClientsPage() {
           </p>
         </div>
 
-        <button
-          className="btn-primary"
-          onClick={() => {
-            setEditing(null);
-            setShowForm(true);
-          }}
-        >
-          <Plus size={17} />
-          Add client
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/import" className="btn-secondary">
+            <FileSpreadsheet size={17} />
+            Import from Excel
+          </Link>
+
+          <button
+            className="btn-primary"
+            onClick={() => {
+              setEditing(null);
+              setShowForm(true);
+            }}
+          >
+            <Plus size={17} />
+            Add client
+          </button>
+        </div>
       </div>
 
       <div className="card p-4">

@@ -13,6 +13,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import ClientsPage from "./pages/ClientsPage";
+import ImportLeadsPage from "./pages/ImportLeadsPage";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
@@ -122,6 +123,15 @@ export default function App() {
           element={
             <PrivateLayout>
               <SettingsPage />
+            </PrivateLayout>
+          }
+        />
+
+        <Route
+          path="/import"
+          element={
+            <PrivateLayout>
+              <ImportLeadsPage />
             </PrivateLayout>
           }
         />

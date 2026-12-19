@@ -6,6 +6,7 @@ import {
   Clock,
   CheckCircle2,
   ArrowUpRight,
+  FileSpreadsheet,
 } from "lucide-react";
 
 import { useClients } from "../hooks/useClients";
@@ -66,10 +67,17 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <Link to="/clients" className="btn-primary">
-          <UserPlus size={17} />
-          Manage clients
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/import" className="btn-secondary">
+            <FileSpreadsheet size={17} />
+            Import leads
+          </Link>
+
+          <Link to="/clients" className="btn-primary">
+            <UserPlus size={17} />
+            Manage clients
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

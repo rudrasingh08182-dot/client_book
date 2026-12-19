@@ -20,6 +20,7 @@ import {
   LogOut,
   NotebookPen,
   UserX,
+  FileSpreadsheet,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -34,6 +35,11 @@ const navigation = [
     label: "All Clients",
     path: "/clients",
     icon: Users,
+  },
+  {
+    label: "Import Leads",
+    path: "/import",
+    icon: FileSpreadsheet,
   },
   {
     label: "Follow-ups",
